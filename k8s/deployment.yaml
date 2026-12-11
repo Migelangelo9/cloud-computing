@@ -17,4 +17,7 @@ spec:
           image: ghcr.io/migelangelo9/storingsmelder:1.1
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 5000
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://storingsmelder:geheim123@db:5432/storingsmelder"

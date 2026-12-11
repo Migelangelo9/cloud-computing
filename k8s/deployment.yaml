@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storingsmelder
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: storingsmelder
+  template:
+    metadata:
+      labels:
+        app: storingsmelder
+    spec:
+      containers:
+        - name: storingsmelder
+          image: ghcr.io/migelangelo9/storingsmelder:1.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000

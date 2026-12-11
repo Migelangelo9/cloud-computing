@@ -68,3 +68,45 @@ ghcr.io/migelangelo9/storingsmelder:1.0
 
 Dit image kan rechtstreeks worden binnengehaald met:
 docker pull ghcr.io/migelangelo9/storingsmelder:1.0
+
+## Week 4 & 5: Kubernetes (Deployments en Services)
+
+nu draait het ook op kubernetes met docker desktop. in de map `k8s/` staan de manifests voor de app (`storingsmelder`) met 2 replicas en de `postgres:17` database (`db`) met 1 replica, elk met hun eigen service.
+
+### opzetten op een cluster
+
+zet alles in een keer live:
+
+kubectl apply -f k8s/
+
+of in een aparte namespace:
+
+kubectl create namespace proef
+kubectl apply -f k8s/ -n proef
+
+check of de pods draaien:
+
+kubectl get pods
+
+### app en health openen
+
+port-forward naar de service van `storingsmelder`:
+
+kubectl port-forward service/storingsmelder 8000:80
+
+daarna in je browser:
+
+- http://localhost:8000 om meldingen te bekijken en toe te voegen
+- http://localhost:8000/health om te checken dat `{"opslag":"PostgreSQL","status":"ok"}` terugkomt
+
+met `Ctrl + C` sluit je de port-forward weer af.
+
+### opruimen op kubernetes
+
+alles van de manifests weer weghalen:
+
+kubectl delete -f k8s/
+
+en eventueel de test-namespace opruimen:
+
+kubectl delete namespace proef
